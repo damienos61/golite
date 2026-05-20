@@ -392,9 +392,17 @@ func (r *REPL) cmdLoad(filename string) {
 	}
 	cGreen.Printf("✓ Loaded — %d struct(s), %d function(s), %d table(s) created\n",
 		len(pr.Structs), len(pr.Functions), created)
+
+	// Show the compiled queries (SELECT only) as reference — not DDL spam.
+	for _, stmt := range splitSemicolon(sqlOut) {
+		stmt = strings.TrimSpace(stmt)
+		upper := strings.ToUpper(stmt)
+		if strings.HasPrefix(upper, "SELECT") {
+			cDim.Println("\n-- Compiled query:")
+			cYellow.Println(stmt + ";")
+		}
+	}
 	fmt.Println()
-	cDim.Println("-- Generated SQL:")
-	fmt.Println(sqlOut)
 }
 
 func (r *REPL) cmdExport(query, csvFile string) {
