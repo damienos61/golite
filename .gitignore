@@ -1,0 +1,22 @@
+# Binaries
+bin/
+out/
+*.so
+*.dylib
+*.dll
+
+# Build cache
+*.test
+*.prof
+*.pprof
+
+# Editor artifacts
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS artifacts
+.DS_Store
+Thumbs.db
